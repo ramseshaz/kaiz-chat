@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kaiz Chat — Configuración de perfil, accesibilidad y almacenamiento local.">
+    <title>Kaiz Chat | Ajustes de Usuario y Accesibilidad</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body data-page="ajustes">
+    <a href="#main-settings" class="skip-link">Saltar a configuración</a>
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <div class="app-shell app-shell--two-col">
+        <nav class="guild-rail" aria-label="Navegación principal de Kaiz Chat">
+            <a href="./index.html" class="brand-badge" title="Kaiz Chat — Canales">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 17L2 7L8 11L12 5L16 11L22 7L20 17H4Z" fill="currentColor" />
+                    <rect x="4" y="19" width="16" height="2" fill="currentColor" />
+                </svg>
+            </a>
+            <div class="rail-divider" role="separator"></div>
+            <a href="./index.html" class="rail-btn" title="Servidor KaizRH">#</a>
+            <a href="./directorio.html" class="rail-btn" title="Amigos y Salas Activas">@me</a>
+            <a href="./ajustes.html" class="rail-btn active" aria-current="page"
+                title="Ajustes de Accesibilidad">CFG</a>
+        </nav>
+
+        <aside id="channel-drawer" class="channel-sidebar" aria-label="Menú de configuración">
+            <div>
+                <div class="sidebar-header">
+                    <h1>Ajustes de Usuario</h1>
+                    <button id="close-drawer-btn" class="mobile-menu-btn" type="button"
+                        aria-label="Cerrar menú lateral">✕</button>
+                </div>
+                <div class="channel-list" role="navigation" aria-label="Categorías de ajustes">
+                    <a href="./ajustes.html" class="channel-btn active">
+                        <span aria-hidden="true">⚙</span> Accesibilidad y Perfil
+                    </a>
+                    <a href="./index.html" class="channel-btn">
+                        <span aria-hidden="true">#</span> Volver a #general
+                    </a>
+                    <a href="./directorio.html" class="channel-btn">
+                        <span aria-hidden="true">@</span> Amigos y Salas
+                    </a>
+                </div>
+            </div>
+
+            <div class="user-panel">
+                <div class="user-info">
+                    <div class="avatar-circle" aria-hidden="true">KR</div>
+                    <div class="user-meta">
+                        <strong>Ramses (KaizerRH)</strong>
+                        <span>En línea</span>
+                    </div>
+                </div>
+                <a href="./index.html" class="icon-action">Cerrar</a>
+            </div>
+        </aside>
+
+        <main id="main-settings" class="main-stage">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button id="open-drawer-btn" class="mobile-menu-btn" type="button" aria-expanded="false"
+                        aria-controls="channel-drawer" aria-label="Abrir menú">☰</button>
+                    <span class="channel-title">⚙ Ajustes de Perfil y Accesibilidad</span>
+                </div>
+                <a href="./index.html" class="btn-outline" style="text-decoration: none; font-size: 0.82rem;">Guardar y
+                    volver</a>
+            </header>
+
+            <div class="content-scroll">
+                <section class="panel-card" aria-labelledby="profile-card-title">
+                    <h2 id="profile-card-title" style="font-size: 1.1rem;">Identidad en Kaiz Chat</h2>
+                    <div style="display: flex; align-items: center; gap: 1rem; padding-top: 0.4rem;">
+                        <div class="avatar-circle" style="width: 52px; height: 52px; font-size: 1.1rem;">KR</div>
+                        <div>
+                            <strong style="font-size: 1.05rem; display: block;">Ramses Acuña (@KaizerRH)</strong>
+                            <span style="font-size: 0.85rem; color: var(--text-secondary);">Estado: En línea ·
+                                Almacenamiento local activo</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel-card" aria-labelledby="a11y-card-title">
+                    <h2 id="a11y-card-title" style="font-size: 1.1rem;">Accesibilidad y Lectura (Local Store)</h2>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>Tamaño de tipografía base</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary);">Ajusta la escala global del
+                                texto en todos los canales.</p>
+                        </div>
+                        <div style="display: flex; gap: 0.4rem;">
+                            <button type="button" class="btn-outline font-size-btn" data-size="14px">14px</button>
+                            <button type="button" class="btn-outline font-size-btn active"
+                                data-size="16px">16px</button>
+                            <button type="button" class="btn-outline font-size-btn" data-size="18px">18px</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>Modo Alto Contraste Monocromático</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary);">Refuerza bordes y contraste
+                                puro (#000000 / #FFFFFF) para lectura prolongada.</p>
+                        </div>
+                        <button id="toggle-contrast-btn" type="button" class="btn-outline">Activar</button>
+                    </div>
+
+                    <div class="setting-row" style="border-bottom: none;">
+                        <div>
+                            <strong>Reiniciar historial y borradores locales</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary);">Limpia los mensajes de prueba
+                                guardados en localStorage.</p>
+                        </div>
+                        <button id="reset-storage-btn" type="button" class="btn-outline">Restaurar datos</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>
