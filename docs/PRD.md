@@ -6,9 +6,9 @@
 
 | Campo | Valor |
 | --- | --- |
-| Alumno | |
-| Proyecto n.º | |
-| Sitio de referencia | |
+| Alumno | Ramses Acuña |
+| Proyecto n.º | #35 — Kaiz Chat |
+| Sitio de referencia | Discord Web (`https://discord.com`) |
 | Compañero revisor | |
 | URL desplegada | (se completa en el Sprint 5) |
 

@@ -1,19 +1,145 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Kaiz Chat — Plataforma de mensajería instantánea en tiempo real ligera y accesible.">
+  <title>Kaiz Chat | #general — Sala Principal</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body data-page="chat">
+  <a href="#main-chat" class="skip-link">Saltar al contenido principal</a>
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <nav class="guild-rail" aria-label="Navegación principal de Kaiz Chat">
+      <a href="./index.html" class="brand-badge" aria-current="page" title="Kaiz Chat — Canales">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 17L2 7L8 11L12 5L16 11L22 7L20 17H4Z" fill="currentColor" />
+          <rect x="4" y="19" width="16" height="2" fill="currentColor" />
+        </svg>
+      </a>
+      <div class="rail-divider" role="separator"></div>
+      <a href="./index.html" class="rail-btn active" title="Servidor KaizRH">#</a>
+      <a href="./directorio.html" class="rail-btn" title="Amigos y Salas Activas">@me</a>
+      <a href="./ajustes.html" class="rail-btn" title="Ajustes de Accesibilidad">CFG</a>
+    </nav>
+
+    <aside id="channel-drawer" class="channel-sidebar" aria-label="Canales del servidor">
+      <div>
+        <div class="sidebar-header">
+          <h1>Kaiz Chat · KaizRH</h1>
+          <button id="close-drawer-btn" class="mobile-menu-btn" type="button"
+            aria-label="Cerrar menú lateral">✕</button>
+        </div>
+
+        <div class="channel-list" role="navigation" aria-label="Lista de canales de texto">
+          <p class="channel-category">Canales de texto</p>
+          <button class="channel-btn active" type="button" data-channel="general"
+            data-desc="Sala principal de la comunidad Kaiz Chat">
+            <span aria-hidden="true">#</span> general
+          </button>
+          <button class="channel-btn" type="button" data-channel="desarrollo"
+            data-desc="Arquitectura WebSockets, PostgreSQL y Sprint 1">
+            <span aria-hidden="true">#</span> desarrollo
+          </button>
+          <button class="channel-btn" type="button" data-channel="off-topic" data-desc="Charla libre, gaming y música">
+            <span aria-hidden="true">#</span> off-topic
+          </button>
+
+          <p class="channel-category" style="margin-top: 1.25rem;">Vistas del sistema</p>
+          <a href="./directorio.html" class="channel-btn">
+            <span aria-hidden="true">@</span> Amigos y Salas
+          </a>
+          <a href="./ajustes.html" class="channel-btn">
+            <span aria-hidden="true">⚙</span> Ajustes y Accesibilidad
+          </a>
+        </div>
+      </div>
+
+      <div class="user-panel">
+        <div class="user-info">
+          <div class="avatar-circle" aria-hidden="true">KR</div>
+          <div class="user-meta">
+            <strong>Ramses (KaizerRH)</strong>
+            <span id="user-presence-label">En línea</span>
+          </div>
+        </div>
+        <a href="./ajustes.html" class="icon-action" aria-label="Abrir ajustes de perfil">Ajustes</a>
+      </div>
+    </aside>
+
+    <main id="main-chat" class="main-stage">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button id="open-drawer-btn" class="mobile-menu-btn" type="button" aria-expanded="false"
+            aria-controls="channel-drawer" aria-label="Abrir menú de canales">☰</button>
+          <span id="active-channel-title" class="channel-title"># general</span>
+          <span id="active-channel-desc" class="channel-desc">Sala principal de la comunidad Kaiz Chat</span>
+        </div>
+
+        <button id="network-toggle-btn" class="connection-pill" type="button"
+          title="Haz clic para simular caída de red y probar la cola offline">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="network-status-text">En línea · WS Activo</span>
+        </button>
+      </header>
+
+      <section id="messages-feed" class="messages-feed" aria-live="polite" aria-label="Historial de mensajes"></section>
+
+      <footer class="composer-area">
+        <form id="message-form" class="composer-form">
+          <label for="message-input" class="skip-link">Escribe un mensaje</label>
+          <input id="message-input" class="composer-input" type="text" placeholder="Enviar mensaje a #general..."
+            autocomplete="off" required>
+          <button class="composer-submit" type="submit">Enviar</button>
+        </form>
+      </footer>
     </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+    <aside class="members-aside" aria-label="Miembros del canal">
+      <p class="channel-category">En línea — 3</p>
+      <div class="member-item">
+        <div class="avatar-circle" aria-hidden="true">KR</div>
+        <div>
+          <strong style="font-size: 0.88rem; display: block;">KaizerRH</strong>
+          <small style="color: var(--text-muted); font-size: 0.75rem;">Admin · Caracas</small>
+        </div>
+        <span class="status-dot" title="En línea"></span>
+      </div>
+      <div class="member-item">
+        <div class="avatar-circle" aria-hidden="true">AL</div>
+        <div>
+          <strong style="font-size: 0.88rem; display: block;">AlexDev</strong>
+          <small style="color: var(--text-muted); font-size: 0.75rem;">Revisando PR</small>
+        </div>
+        <span class="status-dot" title="En línea"></span>
+      </div>
+      <div class="member-item">
+        <div class="avatar-circle" aria-hidden="true">MC</div>
+        <div>
+          <strong style="font-size: 0.88rem; display: block;">MariaC</strong>
+          <small style="color: var(--text-muted); font-size: 0.75rem;">En sala de voz</small>
+        </div>
+        <span class="status-dot" title="En línea"></span>
+      </div>
+
+      <p class="channel-category" style="margin-top: 1.25rem;">Desconectados — 1</p>
+      <div class="member-item" style="opacity: 0.65;">
+        <div class="avatar-circle" aria-hidden="true">JP</div>
+        <div>
+          <strong style="font-size: 0.88rem; display: block;">JorgeP</strong>
+          <small style="color: var(--text-muted); font-size: 0.75rem;">Últ. vez hace 2h</small>
+        </div>
+        <span class="status-dot offline" title="Desconectado"></span>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+
 </html>
