@@ -1,20 +1,28 @@
 // Registro mínimo. `debug` solo escribe cuando DEBUG=true (historia H2.2).
 // En producción no debe aparecer ningún mensaje de depuración.
-
-const debugEnabled = process.env.DEBUG === 'true';
-
-function stamp(): string {
-  return new Date().toISOString();
-}
+const isProduction = process.env.NODE_ENV === 'production';
 
 export const logger = {
-  info(message: string): void {
-    console.log(`${stamp()} INFO  ${message}`);
+  debug(message: string, meta?: unknown): void {
+    if (isProduction) return;
+    if (meta !== undefined) {
+      console.debug(`[DEBUG] ${message}`, meta);
+    } else {
+      console.debug(`[DEBUG] ${message}`);
+    }
   },
-  error(message: string, error?: unknown): void {
-    console.error(`${stamp()} ERROR ${message}`, error ?? '');
+  info(message: string, meta?: unknown): void {
+    if (meta !== undefined) {
+      console.info(`[INFO] ${message}`, meta);
+    } else {
+      console.info(`[INFO] ${message}`);
+    }
   },
-  debug(message: string): void {
-    if (debugEnabled) console.log(`${stamp()} DEBUG ${message}`);
+  error(message: string, meta?: unknown): void {
+    if (meta !== undefined) {
+      console.error(`[ERROR] ${message}`, meta);
+    } else {
+      console.error(`[ERROR] ${message}`);
+    }
   },
 };
