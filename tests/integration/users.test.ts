@@ -1,9 +1,15 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
-import { Pool } from 'pg';
 import { createApp } from '../../src/app/create-app.ts';
+import { createPool } from '../../src/shared/db.ts';
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // En CI no hay .env.
+}
+
+const pool = createPool(process.env.TEST_DATABASE_URL!);
 const app = createApp({ pool });
 
 describe('CRUD REST /api/users', () => {

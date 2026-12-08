@@ -1,14 +1,14 @@
 import { Router } from 'express';
 import crypto from 'node:crypto';
-import type pg from 'pg';
-import { userCredentialsSchema } from './user.model.js';
+import type { Pool } from '../shared/db.ts';
+import { userCredentialsSchema } from './user.model.ts';
 import {
   createUserRecord,
   deleteUserById,
   findAllUsers,
   findUserById,
   updateUserUsername,
-} from './users.repository.js';
+} from './users.repository.ts';
 
 function hashPassword(password: string): string {
   return crypto.scryptSync(password, 'kaiz-chat-salt', 64).toString('hex');

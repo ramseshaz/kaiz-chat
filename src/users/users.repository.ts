@@ -1,5 +1,5 @@
 import type pg from 'pg';
-import type { User } from './user.model.js';
+import type { User } from './user.model.ts';
 
 const USER_COLUMNS = 'id, username, created_at AS "createdAt"';
 
