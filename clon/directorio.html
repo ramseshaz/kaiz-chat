@@ -4,59 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kaiz Chat — Directorio de contactos y salas públicas activas.">
-    <title>Kaiz Chat | Amigos y Salas Activas</title>
+    <meta name="description" content="Kaiz Chat — Buscar y agregar usuarios registrados.">
+    <title>Kaiz Chat | Agregar Personas</title>
     <link rel="stylesheet" href="./styles.css">
 </head>
 
 <body data-page="directorio">
-    <a href="#main-directory" class="skip-link">Saltar al directorio</a>
+    <a href="#main-directory" class="skip-link">Saltar al buscador de usuarios</a>
     <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
 
     <div class="app-shell app-shell--two-col">
-        <nav class="guild-rail" aria-label="Navegación principal de Kaiz Chat">
-            <a href="./index.html" class="brand-badge" title="Kaiz Chat — Canales">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M4 17L2 7L8 11L12 5L16 11L22 7L20 17H4Z" fill="currentColor" />
-                    <rect x="4" y="19" width="16" height="2" fill="currentColor" />
-                </svg>
-            </a>
-            <div class="rail-divider" role="separator"></div>
-            <a href="./index.html" class="rail-btn" title="Servidor KaizRH">#</a>
-            <a href="./directorio.html" class="rail-btn active" aria-current="page"
-                title="Amigos y Salas Activas">@me</a>
-            <a href="./ajustes.html" class="rail-btn" title="Ajustes de Accesibilidad">CFG</a>
-        </nav>
-
-        <aside id="channel-drawer" class="channel-sidebar" aria-label="Menú de contactos">
-            <div>
+        <aside id="channel-drawer" class="channel-sidebar" aria-label="Navegación">
+            <div class="sidebar-top">
                 <div class="sidebar-header">
-                    <h1>Mensajes Directos</h1>
+                    <div class="brand-title">
+                        <span class="kick-dot" aria-hidden="true"></span>
+                        <h1>Kaiz Chat</h1>
+                    </div>
                     <button id="close-drawer-btn" class="mobile-menu-btn" type="button"
                         aria-label="Cerrar menú lateral">✕</button>
                 </div>
-                <div class="channel-list" role="navigation" aria-label="Navegación secundaria">
-                    <a href="./directorio.html" class="channel-btn active">
-                        <span aria-hidden="true">@</span> Amigos y Salas
-                    </a>
+                <div class="channel-list" role="navigation" aria-label="Secciones">
                     <a href="./index.html" class="channel-btn">
-                        <span aria-hidden="true">#</span> Volver a #general
+                        <span aria-hidden="true">←</span> Volver a mis chats
+                    </a>
+                    <a href="./directorio.html" class="channel-btn active">
+                        <span aria-hidden="true">+</span> Agregar personas
                     </a>
                     <a href="./ajustes.html" class="channel-btn">
-                        <span aria-hidden="true">⚙</span> Ajustes y Accesibilidad
+                        <span aria-hidden="true">⚙</span> Ajustes
                     </a>
                 </div>
             </div>
 
             <div class="user-panel">
                 <div class="user-info">
-                    <div class="avatar-circle" aria-hidden="true">KR</div>
+                    <div id="current-user-avatar" class="avatar-circle" aria-hidden="true">KR</div>
                     <div class="user-meta">
-                        <strong>Ramses (KaizerRH)</strong>
+                        <strong id="current-user-name">KaizerRH</strong>
                         <span>En línea</span>
                     </div>
                 </div>
-                <a href="./ajustes.html" class="icon-action">Ajustes</a>
+                <a href="./index.html" class="icon-action">Chats</a>
             </div>
         </aside>
 
@@ -65,82 +54,31 @@
                 <div class="top-bar-left">
                     <button id="open-drawer-btn" class="mobile-menu-btn" type="button" aria-expanded="false"
                         aria-controls="channel-drawer" aria-label="Abrir menú">☰</button>
-                    <span class="channel-title">@ Amigos y Salas Activas</span>
+                    <span class="channel-title">+ Agregar Personas</span>
+                    <span class="channel-desc">Usuarios registrados disponibles para chatear</span>
                 </div>
-                <a href="./index.html" class="btn-outline" style="text-decoration: none; font-size: 0.82rem;">Ir al
-                    Chat</a>
+                <a href="./index.html" class="btn-outline" style="text-decoration: none; font-size: 0.82rem;">Ir a mis
+                    chats</a>
             </header>
 
             <div class="content-scroll">
-                <section class="panel-card" aria-labelledby="add-friend-title">
-                    <h2 id="add-friend-title" style="font-size: 1.05rem;">Conectar con un usuario de Kaiz Chat</h2>
-                    <p style="font-size: 0.88rem; color: var(--text-secondary);">Filtra tus contactos conectados o salas
-                        públicas en tiempo real sin recargar la página.</p>
+                <section class="panel-card" aria-labelledby="search-title">
+                    <h2 id="search-title" style="font-size: 1.05rem;">Buscar usuarios en Kaiz Chat</h2>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary);">
+                        Agrega usuarios a tu lista para iniciar una conversación directa. Solo podrás chatear con
+                        quienes
+                        tengas agregados.
+                    </p>
                     <input id="directory-search" class="search-bar" type="search"
-                        placeholder="Buscar contacto o sala (ej. AlexDev, Ingeniería, KaizerRH)..."
-                        aria-label="Filtrar contactos y salas">
+                        placeholder="Buscar por nombre de usuario (ej. AlexDev, MariaC, JorgeP, SofiaR)..."
+                        aria-label="Buscar usuarios">
                 </section>
 
                 <section aria-labelledby="directory-results-title">
-                    <h3 id="directory-results-title" class="channel-category" style="margin-bottom: 0.75rem;">Contactos
-                        y Salas Disponibles</h3>
-                    <div id="directory-grid" class="cards-grid">
-                        <article class="panel-card" data-search="alexdev ingeniería backend websockets">
-                            <div style="display: flex; align-items: center; gap: 0.65rem;">
-                                <div class="avatar-circle">AL</div>
-                                <div>
-                                    <strong>AlexDev</strong>
-                                    <span style="display: block; font-size: 0.78rem; color: var(--text-secondary);">En
-                                        línea · Arquitectura Backend</span>
-                                </div>
-                            </div>
-                            <a href="./index.html" class="btn-outline"
-                                style="text-align: center; text-decoration: none; font-size: 0.85rem;">Abrir canal
-                                compartido</a>
-                        </article>
-
-                        <article class="panel-card" data-search="mariac diseño ux accesibilidad">
-                            <div style="display: flex; align-items: center; gap: 0.65rem;">
-                                <div class="avatar-circle">MC</div>
-                                <div>
-                                    <strong>MariaC</strong>
-                                    <span style="display: block; font-size: 0.78rem; color: var(--text-secondary);">En
-                                        línea · Auditoría WCAG</span>
-                                </div>
-                            </div>
-                            <a href="./index.html" class="btn-outline"
-                                style="text-align: center; text-decoration: none; font-size: 0.85rem;">Abrir canal
-                                compartido</a>
-                        </article>
-
-                        <article class="panel-card" data-search="sala ingeniería sistemas unefa">
-                            <div style="display: flex; align-items: center; gap: 0.65rem;">
-                                <div class="avatar-circle">IS</div>
-                                <div>
-                                    <strong>Sala Ingeniería de Sistemas</strong>
-                                    <span style="display: block; font-size: 0.78rem; color: var(--text-secondary);">14
-                                        miembros activos · Pública</span>
-                                </div>
-                            </div>
-                            <a href="./index.html" class="btn-outline"
-                                style="text-align: center; text-decoration: none; font-size: 0.85rem;">Unirse a la
-                                sala</a>
-                        </article>
-
-                        <article class="panel-card" data-search="sala kaizrh gaming stream">
-                            <div style="display: flex; align-items: center; gap: 0.65rem;">
-                                <div class="avatar-circle">KZ</div>
-                                <div>
-                                    <strong>Comunidad KaizerRH</strong>
-                                    <span style="display: block; font-size: 0.78rem; color: var(--text-secondary);">28
-                                        miembros activos · Pública</span>
-                                </div>
-                            </div>
-                            <a href="./index.html" class="btn-outline"
-                                style="text-align: center; text-decoration: none; font-size: 0.85rem;">Unirse a la
-                                sala</a>
-                        </article>
-                    </div>
+                    <h3 id="directory-results-title" class="channel-category" style="margin-bottom: 0.75rem;">
+                        Usuarios disponibles
+                    </h3>
+                    <div id="directory-grid" class="cards-grid"></div>
                 </section>
             </div>
         </main>
