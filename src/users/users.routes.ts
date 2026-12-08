@@ -14,7 +14,7 @@ function hashPassword(password: string): string {
   return crypto.scryptSync(password, 'kaiz-chat-salt', 64).toString('hex');
 }
 
-export function createUsersRouter(pool: pg.Pool): Router {
+export function createUsersRouter(pool: Pool): Router {
   const router = Router();
 
   // POST /api/users — crear usuario
