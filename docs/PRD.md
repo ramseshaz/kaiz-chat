@@ -71,27 +71,51 @@ Un usuario conectado envía un mensaje en un canal temático y los demás partic
 
 ## 8. Modelo de datos
 
+## 8. Modelo de datos
+
+El modelo relacional de `kaiz-chat` cuenta con **5 tablas** principales e incluye una relación **muchos a muchos (N:M)** entre usuarios y contactos a través de la tabla `USER_CONTACTS`:
+
 ```mermaid
 erDiagram
-  USERS ||--o{ MESSAGES : envia
-  CHANNELS ||--o{ MESSAGES : contiene
+  USERS ||--o{ USER_CONTACTS : "tiene"
+  CONTACTS ||--o{ USER_CONTACTS : "pertenece_a"
+  USERS ||--o{ CONVERSATIONS : "inicia_o_participa"
+  CONVERSATIONS ||--o{ MESSAGES : "contiene"
+  USERS ||--o{ MESSAGES : "envia"
+
   USERS {
     int id PK
     text username UK
     text password_hash
     timestamptz created_at
   }
-  CHANNELS {
+
+  CONTACTS {
     int id PK
-    text name UK
-    text description
+    text name
     timestamptz created_at
   }
+
+  USER_CONTACTS {
+    int id PK
+    int user_id FK
+    int contact_id FK
+    timestamptz created_at
+  }
+
+  CONVERSATIONS {
+    int id PK
+    int user_a_id FK
+    int user_b_id FK
+    timestamptz created_at
+  }
+
   MESSAGES {
     int id PK
-    int channel_id FK
-    int user_id FK
-    text content
+    int conversation_id FK
+    int sender_id FK
+    text body
+    boolean queued_offline
     timestamptz created_at
   }
 
