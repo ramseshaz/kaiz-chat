@@ -1,28 +1,77 @@
-// Historia H3.1 · Lista doblemente enlazada. Escríbela a mano (sin IA que la genere).
-// Cada nodo conoce a su anterior y a su siguiente. Úsala para el historial o la
-// secuencia de tu producto (ej.: cola de reproducción, historial de un paciente).
-//
-// Pista: guarda referencias a `head` (primero) y `tail` (último) y un contador.
-// Completa los métodos y activa las pruebas en tests/unit/structures.test.ts.
+type DoublyNode<T> = {
+  value: T;
+  prev: DoublyNode<T> | null;
+  next: DoublyNode<T> | null;
+};
 
 export class DoublyLinkedList<T> {
-  append(_value: T): void {
-    throw new Error('Pendiente: H3.1');
+  #head: DoublyNode<T> | null = null;
+  #tail: DoublyNode<T> | null = null;
+  #size = 0;
+
+  append(value: T): void {
+    const node: DoublyNode<T> = { value, prev: this.#tail, next: null };
+    if (this.#tail !== null) {
+      this.#tail.next = node;
+    } else {
+      this.#head = node;
+    }
+    this.#tail = node;
+    this.#size++;
   }
 
-  prepend(_value: T): void {
-    throw new Error('Pendiente: H3.1');
+  prepend(value: T): void {
+    const node: DoublyNode<T> = { value, prev: null, next: this.#head };
+    if (this.#head !== null) {
+      this.#head.prev = node;
+    } else {
+      this.#tail = node;
+    }
+    this.#head = node;
+    this.#size++;
   }
 
-  removeAt(_index: number): T | undefined {
-    throw new Error('Pendiente: H3.1');
+  removeAt(index: number): T | undefined {
+    if (index < 0 || index >= this.#size || this.#head === null) {
+      return undefined;
+    }
+
+    let current: DoublyNode<T> | null = this.#head;
+    for (let i = 0; i < index && current !== null; i++) {
+      current = current.next;
+    }
+    if (current === null) {
+      return undefined;
+    }
+
+    const value = current.value;
+    if (current.prev !== null) {
+      current.prev.next = current.next;
+    } else {
+      this.#head = current.next;
+    }
+
+    if (current.next !== null) {
+      current.next.prev = current.prev;
+    } else {
+      this.#tail = current.prev;
+    }
+
+    this.#size--;
+    return value;
   }
 
   get size(): number {
-    throw new Error('Pendiente: H3.1');
+    return this.#size;
   }
 
   toArray(): T[] {
-    throw new Error('Pendiente: H3.1');
+    const result: T[] = [];
+    let current = this.#head;
+    while (current !== null) {
+      result.push(current.value);
+      current = current.next;
+    }
+    return result;
   }
 }
